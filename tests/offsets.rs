@@ -36,6 +36,24 @@ fn berlin_switches_back_in_autumn() {
 }
 
 #[test]
+fn london_tracks_the_european_rule() {
+    assert_eq!(offset_for("Europe/London", instant("2024-01-15T12:00Z")), Ok(0));
+    assert_eq!(offset_for("Europe/London", instant("2024-07-01T12:00Z")), Ok(HOUR));
+}
+
+#[test]
+fn sydney_is_on_daylight_time_in_january() {
+    assert_eq!(
+        offset_for("Australia/Sydney", instant("2024-01-15T12:00Z")),
+        Ok(11 * HOUR)
+    );
+    assert_eq!(
+        offset_for("Australia/Sydney", instant("2024-07-01T12:00Z")),
+        Ok(10 * HOUR)
+    );
+}
+
+#[test]
 fn new_york_follows_us_rules() {
     assert_eq!(
         offset_for("America/New_York", instant("2024-01-15T12:00Z")),
